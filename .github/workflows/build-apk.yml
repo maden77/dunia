@@ -1,6 +1,5 @@
 name: Build debug APK (eksperimen)
 
-# Jalankan manual: tab Actions -> workflow ini -> "Run workflow".
 on:
   workflow_dispatch:
 
@@ -8,7 +7,6 @@ env:
   ANDROID_HOME: /usr/local/lib/android/sdk
   ANDROID_SDK: /usr/local/lib/android/sdk
   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
-  ANDROID_NDK: /usr/local/lib/android/sdk/ndk/23.2.8518317
 
 jobs:
   build:
@@ -27,24 +25,34 @@ jobs:
       - name: System build tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake ninja-build pkg-config unzip wget swig
+          sudo apt-get install -y build-essential ninja-build pkg-config unzip wget swig
 
-      - name: Install Android SDK platform, build-tools, NDK, CMake
+      - name: Install Android SDK Platform 36
         run: |
           SM=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
           yes | "$SM" --licenses || true
-          "$SM" "platforms;android-36" \
-                 "build-tools;36.0.0" \
-                 "ndk;23.2.8518317" \
-                 "cmake;3.22.1"
+          "$SM" "platforms;android-36"
           yes | "$SM" --licenses || true
+
+      - name: Select preinstalled NDK
+        run: |
+          NDKDIR=$(ls -d /usr/local/lib/android/sdk/ndk/* 2>/dev/null | sort -V | tail -1)
+          if [ -z "$NDKDIR" ]; then
+            SM=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+            "$SM" "ndk;27.2.12479471"
+            NDKDIR=/usr/local/lib/android/sdk/ndk/27.2.12479471
+          fi
+          echo "Using NDK: $NDKDIR"
+          test -x "$NDKDIR/ndk-build"
+          echo "ANDROID_NDK=$NDKDIR" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$NDKDIR" >> "$GITHUB_ENV"
 
       - name: Gradle wrapper permission
         run: chmod +x android/gradlew
 
       - name: Build nightlyFree legacy fat debug APK
         working-directory: android/OsmAnd
-        run: ../../gradlew assembleNightlyFreeLegacyFatDebug --no-daemon --stacktrace --info
+        run: ../../gradlew assembleNightlyFreeLegacyFatDebug --no-daemon --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
