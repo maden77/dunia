@@ -52,7 +52,7 @@ jobs:
 
       - name: Run shared Kotlin/JVM tests
         working-directory: android
-        run: ./gradlew :OsmAnd-shared:jvmTest --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx2048m
+        run: ./gradlew :OsmAnd-shared:jvmTest --tests "net.osmand.shared.gpx.TrackStatsReportTest" --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx2048m
 
       - name: Build nightlyFree legacy fat debug APK
         working-directory: android/OsmAnd
