@@ -31,12 +31,13 @@ jobs:
 
       - name: Install Android SDK platform, build-tools, NDK, CMake
         run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-36" \
-                     "build-tools;36.0.0" \
-                     "ndk;23.2.8518317" \
-                     "cmake;3.22.1"
-          yes | sdkmanager --licenses || true
+          SM=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+          yes | "$SM" --licenses || true
+          "$SM" "platforms;android-36" \
+                 "build-tools;36.0.0" \
+                 "ndk;23.2.8518317" \
+                 "cmake;3.22.1"
+          yes | "$SM" --licenses || true
 
       - name: Gradle wrapper permission
         run: chmod +x android/gradlew
