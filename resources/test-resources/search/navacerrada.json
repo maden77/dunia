@@ -1,0 +1,23 @@
+{
+	"settings": {
+		"lat": "40.22203",
+		"lon": "-3.52043",
+		"radiusLevel": 1,
+		"totalLimit": -1,
+		"lang": "",
+		"transliterateIfMissing": false,
+		"emptyQueryAllowed": false,
+		"sortByName": false
+	},
+	"phrase": "Calle de las eras 5, Navacerrada",
+	"results": [
+		"5, Calle de las Eras (Uranización Los Corales), Navacerrada [[6, HOUSE, 90.807, 70.18 km]]"
+	],
+	"extra-results": [
+		"Calle de las Eras (Uranización Los Corales), Navacerrada [[4, STREET, 1.700, 70.15 km]]",
+		"5, Calle Navacerrada (Urb. Las Suertes), Las Suertes [[4, HOUSE, 1.010, 60.51 km]]",
+		"Pasaje de las Eras (Uranización Los Corales), Navacerrada [[3, STREET, 1.700, 70.24 km]]",
+		"Calle del Puerto de Navacerrada (Las Nieves), Móstoles [[3, STREET, 1.000, 33.24 km]]",
+		"Calle Navacerrada (Urb. Las Suertes), Las Suertes [[3, STREET, 1.000, 60.58 km]]"
+	]
+}

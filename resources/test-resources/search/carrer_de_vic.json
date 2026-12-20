@@ -1,0 +1,24 @@
+{
+	"settings": {
+		"lat": "41.42389",
+		"lon": "1.96645",
+		"radiusLevel": 1,
+		"totalLimit": -1,
+		"lang": "",
+		"transliterateIfMissing": false,
+		"emptyQueryAllowed": false,
+		"sortByName": false
+	},
+	"phrase": "carrer de Vic, Sant Bartomeu del grau",
+	"results": [
+		"Carrer de Vic, Sant Bartomeu del Grau [[6, STREET, 10.700, 64.33 km]]",
+		"Carrer de Sant Bartomeu del Grau, Vic [[6, STREET, 10.700, 61.63 km]]"
+	],
+	"extra-results": [
+		"Sant Bartomeu del Grau, carrer [[4, CITY, 1.000, 64.32 km]]",
+		"Carretera de Sant Bartomeu del Grau, Muntanyola [[4, STREET, 1.000, 61.03 km]]",
+		"Carretera de Sant Bartomeu del Grau, Sant Bartomeu del Grau [[4, STREET, 1.000, 63.00 km]]",
+		"Sant Bartomeu del Grau [[4, POI, 1.000, 64.60 km]]",
+		"Carretera de Sant Bartomeu del Grau, Xalet Mas Reig [[4, STREET, 1.000, 64.71 km]]"
+	]
+}
