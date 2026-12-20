@@ -51,6 +51,7 @@ public class OptionsCard extends MapBaseCard {
 	public static final int DELETE_BUTTON_INDEX = 13;
 	public static final int SIMULATE_POSITION_BUTTON_INDEX = 14;
 	public static final int CENTER_MAP_ON_LOCATION_BUTTON_INDEX = 15;
+	public static final int EXPORT_STATS_CSV_BUTTON_INDEX = 16;
 
 	private final TrackDisplayHelper displayHelper;
 	private final SelectedGpxFile selectedGpxFile;
@@ -92,6 +93,7 @@ public class OptionsCard extends MapBaseCard {
 		}
 		items.add(createAnalyzeOnMapItem());
 		items.add(createAnalyzeByIntervalsItem());
+		items.add(createExportStatsCsvItem());
 
 		items.add(createDividerItem());
 		items.add(createShareItem());
@@ -215,6 +217,15 @@ public class OptionsCard extends MapBaseCard {
 				.setTitle(app.getString(R.string.analyze_by_intervals))
 				.setLayoutId(R.layout.bottom_sheet_item_simple_pad_32dp)
 				.setOnClickListener(v -> notifyButtonPressed(ANALYZE_BY_INTERVALS_BUTTON_INDEX))
+				.create();
+	}
+
+	private BaseBottomSheetItem createExportStatsCsvItem() {
+		return new SimpleBottomSheetItem.Builder()
+				.setIcon(getActiveIcon(R.drawable.ic_action_table))
+				.setTitle(app.getString(R.string.track_stats_csv_export))
+				.setLayoutId(R.layout.bottom_sheet_item_simple_pad_32dp)
+				.setOnClickListener(v -> notifyButtonPressed(EXPORT_STATS_CSV_BUTTON_INDEX))
 				.create();
 	}
 

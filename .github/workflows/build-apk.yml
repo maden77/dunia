@@ -50,6 +50,10 @@ jobs:
       - name: Gradle wrapper permission
         run: chmod +x android/gradlew
 
+      - name: Run shared Kotlin/JVM tests
+        working-directory: android
+        run: ./gradlew :OsmAnd-shared:jvmTest --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx2048m
+
       - name: Build nightlyFree legacy fat debug APK
         working-directory: android/OsmAnd
         run: ../gradlew assembleNightlyFreeLegacyFatDebug --no-daemon --stacktrace -Dorg.gradle.jvmargs=-Xmx4096m

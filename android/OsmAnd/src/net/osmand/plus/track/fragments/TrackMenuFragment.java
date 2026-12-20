@@ -16,6 +16,7 @@ import static net.osmand.plus.track.cards.OptionsCard.CHANGE_FOLDER_BUTTON_INDEX
 import static net.osmand.plus.track.cards.OptionsCard.DELETE_BUTTON_INDEX;
 import static net.osmand.plus.track.cards.OptionsCard.DIRECTIONS_BUTTON_INDEX;
 import static net.osmand.plus.track.cards.OptionsCard.EDIT_BUTTON_INDEX;
+import static net.osmand.plus.track.cards.OptionsCard.EXPORT_STATS_CSV_BUTTON_INDEX;
 import static net.osmand.plus.track.cards.OptionsCard.GPS_FILTER_BUTTON_INDEX;
 import static net.osmand.plus.track.cards.OptionsCard.JOIN_GAPS_BUTTON_INDEX;
 import static net.osmand.plus.track.cards.OptionsCard.RENAME_BUTTON_INDEX;
@@ -135,6 +136,7 @@ import net.osmand.plus.track.helpers.GpxUiHelper;
 import net.osmand.plus.track.helpers.RouteActivitySelectionHelper;
 import net.osmand.plus.track.helpers.SelectedGpxFile;
 import net.osmand.plus.track.helpers.TrackDisplayHelper;
+import net.osmand.plus.track.helpers.TrackStatsCsvExporter;
 import net.osmand.plus.track.helpers.save.SaveGpxHelper;
 import net.osmand.plus.utils.AndroidUtils;
 import net.osmand.plus.utils.ColorUtilities;
@@ -166,6 +168,7 @@ import net.osmand.util.Algorithms;
 import net.osmand.util.MapUtils;
 
 import java.io.File;
+import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.List;
@@ -1282,6 +1285,15 @@ public class TrackMenuFragment extends ContextMenuScrollFragment implements Card
 				}
 			} else if (buttonIndex == SHARE_BUTTON_INDEX) {
 				GpxUiHelper.saveAndShareGpxWithAppearance(app, mapActivity, gpxFile);
+			} else if (buttonIndex == EXPORT_STATS_CSV_BUTTON_INDEX) {
+				try {
+					GpxTrackAnalysis stats = analysis != null
+							? analysis
+							: selectedGpxFile.getTrackSummaryAnalysis(app);
+					TrackStatsCsvExporter.export(app, mapActivity, stats, gpxFile);
+				} catch (IOException e) {
+					app.showToastMessage(R.string.track_stats_export_error);
+				}
 			} else if (buttonIndex == UPLOAD_OSM_BUTTON_INDEX) {
 				OsmEditingPlugin osmEditingPlugin = PluginsHelper.getActivePlugin(OsmEditingPlugin.class);
 				if (osmEditingPlugin != null) {

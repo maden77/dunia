@@ -2872,6 +2872,8 @@ You need to activate the sensor so OsmAnd can find it.</string>
     <string name="edit_track">Edit track</string>
     <string name="upload_to_openstreetmap">Upload to OpenStreetMap</string>
     <string name="analyze_by_intervals">Analyze by intervals</string>
+    <string name="track_stats_csv_export">Export track statistics CSV</string>
+    <string name="track_stats_export_error">Could not export track statistics CSV.</string>
     <string name="shared_string_empty">Empty</string>
     <string name="select_folder_descr">Select folder or add new one</string>
     <string name="select_folder">Select folder</string>
