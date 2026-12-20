@@ -1,0 +1,53 @@
+name: Build debug APK (eksperimen)
+
+# Jalankan manual: tab Actions -> workflow ini -> "Run workflow".
+# Tidak otomatis jalan saat push agar tidak memakai menit runner tanpa perlu.
+on:
+  workflow_dispatch:
+
+env:
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK: /usr/local/lib/android/sdk
+  ANDROID_NDK: /usr/local/lib/android/sdk/ndk/23.2.8518317
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout monorepo
+        uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install platform, build-tools, NDK 23, CMake
+        run: |
+          sdkmanager "platforms;android-36" \
+                     "build-tools;36.0.0" \
+                     "ndk;23.2.8518317" \
+                     "cmake;3.22.1"
+          yes | sdkmanager --licenses || true
+
+      - name: Install SWIG
+        run: sudo apt-get update && sudo apt-get install -y swig
+
+      - name: Gradle wrapper permission
+        run: chmod +x android/gradlew
+
+      - name: Build nightlyFree legacy fat debug APK
+        working-directory: android/OsmAnd
+        run: ../../gradlew assembleNightlyFreeLegacyFatDebug --no-daemon --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OsmAnd-nightlyFree-legacy-fat-debug
+          path: android/OsmAnd/build/outputs/apk/**/*.apk
+          if-no-files-found: error
