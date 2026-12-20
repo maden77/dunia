@@ -45,6 +45,9 @@ public class TileSourceManager {
 	private static final String RND_ALG_WIKIMAPIA = "wikimapia";
 
 	private static final String MAPNIK_URL = "https://tile.osmand.net/hd/{0}/{1}/{2}.png";
+	// Online imagery sources from OsmAnd's public tile catalog; usage must follow each provider's terms.
+	private static final String MICROSOFT_EARTH_URL = "https://tiles.virtualearth.net/tiles/a{q}.jpg?g=45";
+	private static final String MICROSOFT_HYBRID_URL = "https://tiles.virtualearth.net/tiles/h{q}.jpg?g=45";
 	private static final String MAPILLARY_VECTOR_URL = "https://tiles.mapillary.com/maps/vtp/mly1_public/2/{0}/{1}/{2}/?access_token="
 			+ MAPILLARY_ACCESS_TOKEN;
 	// Federated Panoramax instance. Read access needs no API key. {0}=zoom {1}=x {2}=y,
@@ -54,6 +57,12 @@ public class TileSourceManager {
 	private static final TileSourceTemplate MAPNIK_SOURCE =
 			new TileSourceTemplate("OsmAnd (online tiles)", MAPNIK_URL, ".png", 19,
 					1, 512, 8, 18000);  //$NON-NLS-1$//$NON-NLS-2$
+	private static final TileSourceTemplate MICROSOFT_EARTH_SOURCE =
+			new TileSourceTemplate("Microsoft Earth (satellite)", MICROSOFT_EARTH_URL, ".jpg",
+					19, 1, 256, 32, 18000);
+	private static final TileSourceTemplate MICROSOFT_HYBRID_SOURCE =
+			new TileSourceTemplate("Microsoft Hybrid (satellite + roads)", MICROSOFT_HYBRID_URL, ".jpg",
+					19, 1, 256, 32, 18000);
 	private static final TileSourceTemplate MAPILLARY_VECTOR_SOURCE =
 			new TileSourceTemplate("Mapillary (vector tiles)", MAPILLARY_VECTOR_URL,
 					MAPILLARY_VECTOR_TILE_EXT, 22, 13, 256, 16, 3200);
@@ -77,6 +86,10 @@ public class TileSourceManager {
 
 	static {
 		int oneDayMinutes = 60 * 24;
+		MICROSOFT_EARTH_SOURCE.setRule(RULE_TEMPLATE_1);
+		MICROSOFT_EARTH_SOURCE.setExpirationTimeMinutes(oneDayMinutes);
+		MICROSOFT_HYBRID_SOURCE.setRule(RULE_TEMPLATE_1);
+		MICROSOFT_HYBRID_SOURCE.setExpirationTimeMinutes(oneDayMinutes);
 		MAPILLARY_VECTOR_SOURCE.setExpirationTimeMinutes(oneDayMinutes);
 		MAPILLARY_VECTOR_SOURCE.setHidden(true);
 		MAPILLARY_CACHE_SOURCE.setExpirationTimeMinutes(oneDayMinutes);		
@@ -780,6 +793,8 @@ public class TileSourceManager {
 	public static java.util.List<TileSourceTemplate> getKnownSourceTemplates() {
 		java.util.List<TileSourceTemplate> list = new ArrayList<>();
 		list.add(getMapnikSource());
+		list.add(getMicrosoftEarthSource());
+		list.add(getMicrosoftHybridSource());
 		list.add(getMapillaryVectorSource());
 		list.add(getMapillaryCacheSource());
 		list.add(getPanoramaxVectorSource());
@@ -789,6 +804,14 @@ public class TileSourceManager {
 
 	public static TileSourceTemplate getMapnikSource(){
 		return MAPNIK_SOURCE;
+	}
+
+	public static TileSourceTemplate getMicrosoftEarthSource() {
+		return MICROSOFT_EARTH_SOURCE;
+	}
+
+	public static TileSourceTemplate getMicrosoftHybridSource() {
+		return MICROSOFT_HYBRID_SOURCE;
 	}
 
 	public static TileSourceTemplate getMapillaryVectorSource() {

@@ -19,6 +19,19 @@ public class TileSourceUrlTest {
 	}
 
 	@Test
+	public void testMicrosoftSatelliteQuadKeyUrl() {
+		TileSourceTemplate earth = TileSourceManager.getMicrosoftEarthSource();
+		String expected = "https://tiles.virtualearth.net/tiles/a"
+				+ TileSourceTemplate.eqtBingQuadKey(12, 3390, 666) + ".jpg?g=45";
+		Assert.assertEquals(expected, earth.getUrlToLoad(3390, 666, 12));
+
+		TileSourceTemplate hybrid = TileSourceManager.getMicrosoftHybridSource();
+		expected = "https://tiles.virtualearth.net/tiles/h"
+				+ TileSourceTemplate.eqtBingQuadKey(12, 3390, 666) + ".jpg?g=45";
+		Assert.assertEquals(expected, hybrid.getUrlToLoad(3390, 666, 12));
+	}
+
+	@Test
 	public void testDecimalUrl() {
 		String url = TileSourceTemplate.buildUrlToLoad(TileSourceTemplate.normalizeUrl("https://example.com/{z}/{x}/{y}.png"),
 				null, 3390, 666, 12, null);

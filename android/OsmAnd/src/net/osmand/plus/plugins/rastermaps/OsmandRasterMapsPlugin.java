@@ -113,7 +113,15 @@ public class OsmandRasterMapsPlugin extends OsmandPlugin {
 	}
 
 	@Override
+	public boolean isEnableByDefault() {
+		return true;
+	}
+
+	@Override
 	public boolean init(@NonNull OsmandApplication app, Activity activity) {
+		if (Algorithms.isEmpty(settings.MAP_UNDERLAY.get())) {
+			settings.MAP_UNDERLAY.set(TileSourceManager.getMicrosoftEarthSource().getName());
+		}
 		underlayListener = change -> {
 			if (updateConfigureMapItemCallback != null) {
 				boolean selected = settings.MAP_UNDERLAY.get() != null;
